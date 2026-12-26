@@ -1,6 +1,6 @@
 # Graduate Radar web: rules for Claude Code
 
-The owner's global rules (`~/.claude/CLAUDE.md`, version 2026-10-22) apply in full: discuss before building, backlog items, one worktree and PR per item, negative tests first, Cost as free-plan capacity, no em or en dashes. This file adds the project's rules and takes precedence where they differ.
+The owner's global rules apply in full (see Global rules at the end). This file adds the project's rules.
 
 ## Where things are
 
@@ -46,3 +46,9 @@ No automatic PR review on this repo. Run `/code-review` on the diff before openi
 ## Infrastructure cost
 
 Every backlog item and PR has a Cost line from `docs/infra-capacity.md`: per user action, each free limit it uses, ending with the capacity effect. Pages builds are the scarcest limit (500 a month, shared with other projects on the account).
+
+## Global rules
+
+The owner's global rules load from the owner's private rules repository: on the PC as `~/.claude/CLAUDE.md`, a local clone; in a cloud session from that repository attached alongside this one. This project follows them in full; this file only adds project rules. The global sections marked "~/.claude only" don't apply in cloud sessions.
+
+If the global rules are not loaded (no "Global defaults (all projects)" section in your context), stop before anything else and ask the owner to restart the session with the rules repository selected. Don't work from memory of the rules.
