@@ -8,31 +8,6 @@ Owner decisions that apply to every item (15 Nov 2026): `*.pages.dev` address fo
 
 ---
 
-- [ ] **GR-018 Point to the global rules without naming the private repo** (S)
-  - **Why:** `CLAUDE.md` line 3 points to the owner's global rules as `~/.claude/CLAUDE.md`, "version 2026-10-22" (the global rules are now at 2026-12-26), and the file has no "Global rules" section. A cloud session without the private rules repository attached has no copy of the global rules and nothing tells it to stop, so it works from memory or from this file alone. The global rules now ask every project's CLAUDE.md to end with a "Global rules" section, and a public repo must use the wording that does not name the private repository. This repo is public.
-  - **Do:**
-    1. Replace line 3's sentence with: "The owner's global rules apply in full (see Global rules at the end). This file adds the project's rules." Line 3 is the only line that says this file "takes precedence where they differ" (search on 26 Dec 2026); the new sentence drops it.
-    2. End `CLAUDE.md` with the public-repo "Global rules" section, copied word for word from the global rules at build time (not from this item).
-    3. Change nothing else in `CLAUDE.md`. Lines that repeat global rules are trimmed in GR-019.
-  - **Tests:**
-    1. `grep -c "^# Global defaults (all projects)\|Rules version:" CLAUDE.md` prints 0: the file does not copy the global rules. The pattern is anchored because the new section itself contains the phrase "Global defaults (all projects)".
-    2. A case-insensitive `git grep` for the private rules repository's name finds nothing anywhere in the repo. Run by hand and reported in the PR, not added as a test file, so no public file names it (as in GR-014).
-    3. The new section matches the public-repo section in the global rules word for word (a diff of the two prints nothing), and it is the last section of `CLAUDE.md`.
-    4. A cloud session started without the rules repository stops before anything else and asks the owner to restart with it selected (owner, manual).
-    5. All five gates pass.
-    6. Happy path: with the rules repository attached, the global rules show once in `/context` (owner, manual).
-  - **Docs:** `CLAUDE.md` only. README and `docs/` do not mention the global rules (search on 26 Dec 2026).
-  - **Cost:** per visitor: none (`CLAUDE.md` is not in the build; 0 metered requests, 0 bytes). Pages builds: about 2 (1 preview for the PR, 1 production build at merge; estimated from the per-push row in `docs/infra-capacity.md`). Dev only: about 100 to 150 more tokens in every session's context (estimated at 4 characters a token: the section is 594 characters, and line 3 drops from 299 to about 110). Money: $0. Users supported: unchanged.
-  - **Depends on:** nothing.
-  - **Open questions for the owner:** none.
-  - **Owner decisions (2026-12-26):**
-    1. Public repos use the "Global rules" wording without the private repository's name.
-    2. The stop-and-ask line stays as written in the global rules; no fallback that attaches the repository automatically.
-    3. The section is copied from the global rules word for word at build time.
-    4. Test 1's search is anchored to "^# Global defaults (all projects)\|Rules version:".
-    5. Any line that says this file "takes precedence where they differ" changes to: this project follows the global rules in full; this file only adds project rules.
-    6. Lines that repeat global rules are not trimmed here; that is GR-019.
-
 - [ ] **GR-019 Trim project rules that repeat global rules** (S)
   - **Why:** after GR-018, `CLAUDE.md` loads next to the global rules in every session, and some of its lines restate a global rule. Two copies of one rule cost context in every session and can drift apart; the global rules ask a project's CLAUDE.md to add project rules only. Lines found on 26 Dec 2026 (line numbers as of that day; GR-018 does not move them):
     1. Line 28 (Reviews): "Run `/code-review` on the diff before opening each PR and put its findings ... in the PR's Review section" and "Merge with a merge commit" repeat the global working loop. Project-specific: "No automatic PR review on this repo", "and how each was answered" (stricter than the global rule), and the owner decision of 15 Nov 2026.
