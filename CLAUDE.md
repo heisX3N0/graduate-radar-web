@@ -25,7 +25,7 @@ Gotcha: worktrees live inside the main checkout (`.claude/worktrees/`). Astro's 
 
 ## Reviews
 
-No automatic PR review on this repo. Run `/code-review` on the diff before opening each PR and put its findings, and how each was answered, in the PR's Review section (owner decision, 15 Nov 2026). Merge with a merge commit.
+No automatic PR review on this repo (owner decision, 15 Nov 2026). Each PR's Review section also says how each `/code-review` finding was answered.
 
 ## Data rules
 
@@ -40,12 +40,12 @@ No automatic PR review on this repo. Run `/code-review` on the diff before openi
 - Mobile first, low data: keep JS minimal; prefer static HTML; respect the budgets in spec section 6.6.
 - Use design tokens from `src/styles/tokens.css`; no hard-coded colours, sizes or spacing in components.
 - Trust copy matters: keep "Never pay to apply" on every detail page.
-- Plain, warm British/Nigerian English in UI copy; no em or en dashes anywhere (the dash check enforces this). No update schedule in copy or docs (the schedule check enforces this).
-- Before finishing a task: run the gates and check the page at 360 px width.
+- Plain, warm British/Nigerian English in UI copy; the dash check enforces the global no-dash rule. No update schedule in copy or docs (the schedule check enforces this).
+- Before finishing a task: check the page at 360 px width.
 
 ## Infrastructure cost
 
-Every backlog item and PR has a Cost line from `docs/infra-capacity.md`: per user action, each free limit it uses, ending with the capacity effect. Pages builds are the scarcest limit (500 a month, shared with other projects on the account).
+Cost lines take their numbers from `docs/infra-capacity.md`. Pages builds are the scarcest limit (500 a month, shared with other projects on the account).
 
 ## Global rules
 
